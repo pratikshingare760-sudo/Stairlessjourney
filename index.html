@@ -26,18 +26,18 @@
   // of <body>) because this site switches pages without reloading.
   gtag('config', 'G-HLPM2X71M2', { send_page_view: false });
 </script>
-<title>StairlessJourney: Accessible Places in Pune, Goa &amp; Kolkata</title>
-<meta name="description" content="Find accessible places in Pune, Goa and Kolkata with photos and honest access details: step-free entry, ramps, lifts and accessible toilets. Move Freely, Know Before You Go.">
+<title>StairlessJourney: Accessible Places in Maharashtra, Goa &amp; West Bengal</title>
+<meta name="description" content="Find accessible places in Maharashtra, Goa and West Bengal with photos and honest access details: step-free entry, ramps, lifts and accessible toilets. Move Freely, Know Before You Go.">
 <link rel="canonical" href="https://stairlessjourney.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StairlessJourney">
-<meta property="og:title" content="StairlessJourney: Accessible Places in Pune, Goa &amp; Kolkata">
-<meta property="og:description" content="Find accessible places in Pune, Goa and Kolkata with photos and honest access details: step-free entry, ramps, lifts and accessible toilets.">
+<meta property="og:title" content="StairlessJourney: Accessible Places in Maharashtra, Goa &amp; West Bengal">
+<meta property="og:description" content="Find accessible places in Maharashtra, Goa and West Bengal with photos and honest access details: step-free entry, ramps, lifts and accessible toilets.">
 <meta property="og:url" content="https://stairlessjourney.com/">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="StairlessJourney: Move Freely, Know Before You Go.">
-<meta name="twitter:description" content="India's physically-verified accessibility map, audited in person across Pune, Goa, and Kolkata.">
+<meta name="twitter:description" content="India's physically-verified accessibility map, audited in person across Maharashtra, Goa, and West Bengal.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   "name": "StairlessJourney",
   "url": "https://stairlessjourney.com/",
   "description": "A physically-verified accessibility mapping and audit initiative documenting accessible cafés, restaurants, and public spaces across Indian cities.",
-  "areaServed": ["Pune", "Goa", "Kolkata", "India"],
+  "areaServed": ["Maharashtra", "Goa", "West Bengal", "India"],
   "sameAs": []
 }
 </script>
@@ -3344,7 +3344,7 @@ a.is-red, .text-link-red { color: var(--red-strong); }
 .city-cell{ display:block; }
 .city-span-2{ grid-column:span 2; } .city-span-3{ grid-column:span 3; } .city-span-6{ grid-column:span 6; }
 .city-card{ text-decoration:none; padding:0; text-align:left; position:relative; overflow:hidden; display:block; width:100%; min-height:190px; border:2px solid transparent; font-family:inherit; color:#fff; background:var(--near-black); border-radius:var(--radius); cursor:pointer; }
-.city-card.city-card-small{ min-height:120px; }
+.city-card.city-card-small{ min-height:156px; }
 .city-card-img{ position:absolute; inset:0; background-size:cover; background-position:center; background-color:var(--red-strong); }
 .city-card-pin{ position:absolute; top:16px; right:16px; width:28px; height:28px; color:#fff; }
 .city-card-shade{ position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 55%,rgba(0,0,0,.08) 100%); }
@@ -3357,7 +3357,7 @@ a.is-red, .text-link-red { color: var(--red-strong); }
 @media (max-width:700px){
   #browse-cities-grid.city-grid{ grid-template-columns:1fr 1fr; }
   .city-cell{ grid-column:span 1 !important; } .city-cell.city-span-6{ grid-column:span 2 !important; }
-  .city-card{ min-height:150px; } .city-card.city-card-small{ min-height:120px; }
+  .city-card{ min-height:150px; } .city-card.city-card-small{ min-height:156px; }
   .city-card-name{ font-size:1.1rem; }
 }
 /* ── Category tiles ── */
@@ -3430,6 +3430,8 @@ body.gal-lb-open{ overflow:hidden; }
 .about-hero .section-label,.contact-page-header .section-label,.a11y-page-header .section-label,.vol-page-header .section-label,.events-page-header .section-label,.hero .section-label,[style*="background:var(--red)"] .section-label{ color:#fff !important; }
 .about-hero p,.contact-page-header p,.a11y-page-header p,.vol-page-header p,.events-page-header p{ color:#fff !important; }
 .place-page-header .back-btn,.place-page-meta{ color:#fff !important; }
+
+.city-card-cities{ font-size:.82rem; color:#fff; opacity:.92; margin-top:1px; }
 </style>
 <!-- Leaflet (OpenStreetMap) — open-source map, no API key needed -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -3842,9 +3844,9 @@ body.gal-lb-open{ overflow:hidden; }
         <button class="search-btn" onclick="handleHeroSearch()">Search</button>
       </div>
       <div class="filter-pills" role="list" aria-label="Quick filters">
-        <button class="pill" role="listitem" onclick="showSection('explore');filterByCity('Pune')">Pune</button>
-        <button class="pill" role="listitem" onclick="showSection('explore');filterByCity('Kolkata')">Kolkata</button>
+        <button class="pill" role="listitem" onclick="showSection('explore');filterByCity('Maharashtra')">Maharashtra</button>
         <button class="pill" role="listitem" onclick="showSection('explore');filterByCity('Goa')">Goa</button>
+        <button class="pill" role="listitem" onclick="showSection('explore');filterByCity('West Bengal')">West Bengal</button>
         <button class="pill" role="listitem" onclick="showSection('explore');filterByCat('Restaurant')"><span class="ico ico-sm" aria-hidden="true"><svg width="100%" height="100%"><use href="#i-restaurant"/></svg></span> Restaurants</button>
         <button class="pill" role="listitem" onclick="showSection('explore');filterByCat('Cafés')"><span class="ico ico-sm" aria-hidden="true"><svg width="100%" height="100%"><use href="#i-cafe"/></svg></span> Cafés</button>
         <button class="pill" role="listitem" onclick="showSection('explore');filterByCat('Shopping')"><span class="ico ico-sm" aria-hidden="true"><svg width="100%" height="100%"><use href="#i-shopping"/></svg></span> Shopping</button>
@@ -3858,8 +3860,8 @@ body.gal-lb-open{ overflow:hidden; }
   <!-- BROWSE BY CITY -->
   <section class="browse-cities">
     <div class="container">
-      <span class="section-label reveal">Cities</span>
-      <h2 class="mb-40 reveal">Browse by city</h2>
+      <span class="section-label reveal">States</span>
+      <h2 class="mb-40 reveal">Browse by state</h2>
       <div class="city-grid reveal reveal-stagger" role="list" id="browse-cities-grid"></div>
     </div>
   </section>
@@ -4114,11 +4116,13 @@ body.gal-lb-open{ overflow:hidden; }
   <div class="explore-filters" role="search" aria-label="Filter places">
     <div class="container">
       <div class="filter-row">
-        <select class="form-input form-select filter-select" id="filter-city" onchange="renderPlaces()" aria-label="Filter by city">
-          <option value="">All Cities</option>
-          <option value="Pune">Pune</option>
-          <option value="Kolkata">Kolkata</option>
-          <option value="Goa">Goa</option>
+        <select class="form-input form-select filter-select" id="filter-city" onchange="renderPlaces()" aria-label="Filter by state or city">
+          <option value="">All Locations</option>
+          <optgroup label="States">
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Goa">Goa</option>
+            <option value="West Bengal">West Bengal</option>
+          </optgroup>
         </select>
         <select class="form-input form-select filter-select" id="filter-cat" onchange="renderPlaces()" aria-label="Filter by category">
           <option value="">All Categories</option>
@@ -4191,7 +4195,7 @@ body.gal-lb-open{ overflow:hidden; }
         <span class="section-label">Ask Us</span>
         <h2 class="mb-12">Heading somewhere we haven't checked yet?</h2>
         <p style="margin-bottom:12px;font-size:1.05rem;">Tell us where, or tell us about an accessible place we've missed. Our team will verify it and publish the details, so anyone can go with confidence.</p>
-        <p style="margin-bottom:28px;font-size:0.9rem;color:var(--gray-mid);">Our on-ground teams are active in Pune, Goa, and Kolkata today. Tell us about any city in India. It helps us decide where to go next.</p>
+        <p style="margin-bottom:28px;font-size:0.9rem;color:var(--gray-mid);">Our on-ground teams are active in Maharashtra, Goa, and West Bengal today. Tell us about any city in India. It helps us decide where to go next.</p>
 
         <div id="submit-form-wrap">
           <div class="form-grid" id="submit-form">
@@ -4521,7 +4525,7 @@ body.gal-lb-open{ overflow:hidden; }
         <div class="why-item">
           <div class="why-icon" aria-hidden="true"><svg width="36" height="36"><use href="#i-search-s"/></svg></div>
           <h4>StairlessJourney</h4>
-          <p style="font-size:0.9rem;">Verified accessibility listings for Pune, Kolkata, and Goa, with city expansion underway.</p>
+          <p style="font-size:0.9rem;">Verified accessibility listings for Maharashtra, Goa, and West Bengal, with city expansion underway.</p>
         </div>
         <div class="why-item">
           <div class="why-icon" aria-hidden="true"><svg width="36" height="36"><use href="#i-book"/></svg></div>
@@ -6238,8 +6242,13 @@ function sjPopulateExploreFilters() {
   if (citySel) {
     const current = citySel.value;
     const cities = sjUniquePlaceValues('city');
-    citySel.innerHTML = '<option value="">All Cities</option>' + cities.map(c => `<option value="${escH(c)}">${escH(c)}</option>`).join('');
-    if (cities.includes(current)) citySel.value = current;
+    const stateCounts = {};
+    PLACES.forEach(p => { if (p.active !== false && p.city) { const st = sjStateOf(p.city); stateCounts[st] = (stateCounts[st] || 0) + 1; } });
+    const states = Object.keys(stateCounts).sort((a, b) => stateCounts[b] - stateCounts[a] || a.localeCompare(b));
+    const cityOnly = cities.filter(c => !states.includes(c));
+    const opt = c => `<option value="${escH(c)}">${escH(c)}</option>`;
+    citySel.innerHTML = '<option value="">All Locations</option>' + (states.length ? `<optgroup label="States">${states.map(opt).join('')}</optgroup>` : '') + (cityOnly.length ? `<optgroup label="Cities">${cityOnly.map(opt).join('')}</optgroup>` : '');
+    if (states.includes(current) || cities.includes(current)) citySel.value = current;
   }
   const catSel = document.getElementById('filter-cat');
   if (catSel) {
@@ -6329,7 +6338,7 @@ function renderPlaces() {
 
   let filtered = PLACES.filter(p => {
     if (p.active === false) return false;
-    if (city && p.city !== city) return false;
+    if (city && !sjCityMatches(p, city)) return false;
     if (cat && !p.category.toLowerCase().includes(cat.toLowerCase())) return false;
     if (dis && !p.disability.includes(dis)) return false;
     if (activeFilters.stepfree && p.stepFree !== 'Yes') return false;
@@ -6417,7 +6426,7 @@ Object.assign(SJ_CAT_ICONS_LC, { 'bookstore': 'i-book', 'museum': 'i-government'
 // "HOTEL" in the data shows as "Hotel" (only fully-capitalised words are changed)
 function sjNiceCat(c) { c = String(c || '').trim(); return (c.length > 1 && c === c.toUpperCase()) ? c.charAt(0) + c.slice(1).toLowerCase() : c; }
 function sjCityPhoto(city) {
-  const list = PLACES.filter(p => p.active !== false && (p.city || '').trim() === city);
+  const list = PLACES.filter(p => p.active !== false && sjStateOf(p.city) === city);
   for (const p of list) {
     try { const img = (typeof placeCardThumb === 'function') ? placeCardThumb(p) : ''; if (img) return img; } catch (e) {}
   }
@@ -6428,8 +6437,9 @@ function sjRenderBrowseGrids() {
   const activePlaces = PLACES.filter(p => p.active !== false);
   const cityEl = document.getElementById('browse-cities-grid');
   if (cityEl) {
-    const counts = {};
-    activePlaces.forEach(p => { const c = (p.city || '').trim(); if (c) counts[c] = (counts[c] || 0) + 1; });
+    const counts = {}, cityCounts = {}, citiesOf = {};
+    activePlaces.forEach(p => { const raw = (p.city || '').trim(); if (!raw) return; const c = sjStateOf(raw); counts[c] = (counts[c] || 0) + 1; cityCounts[raw] = (cityCounts[raw] || 0) + 1; (citiesOf[c] = citiesOf[c] || new Set()).add(raw); });
+    const footerCities = Object.keys(cityCounts).sort((a, b) => cityCounts[b] - cityCounts[a] || a.localeCompare(b));
     const cities = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
     // Column spans so every row is full whatever the number of cities (grid has 6 columns)
     const bigC = cities.filter(c => counts[c] > 1), smallC = cities.filter(c => counts[c] <= 1), spanMap = {};
@@ -6442,17 +6452,17 @@ function sjRenderBrowseGrids() {
       const label = `${n} verified listing${n === 1 ? '' : 's'}`;
       return `
       <div role="listitem" class="city-cell city-span-${spanMap[city]}">
-        <a class="city-card${small ? ' city-card-small' : ''}" href="/${sjSeoSlug(city)}/" onclick="showSection('explore');filterByCity('${esc(city)}');return false;" aria-label="Browse ${esc(city)}: ${label}${small ? ', just started' : ''}">
+        <a class="city-card${small ? ' city-card-small' : ''}" href="#explore" onclick="showSection('explore');filterByCity('${esc(city)}');return false;" aria-label="Browse ${esc(city)}: ${label}${small ? ', just started' : ''}">
           <span class="city-card-img" aria-hidden="true"${photo ? ` style="background-image:url('${photo}')"` : ''}></span>
           ${photo ? '' : '<svg class="city-card-pin" aria-hidden="true"><use href="#i-pin"/></svg>'}
           <span class="city-card-shade" aria-hidden="true"></span>
-          <span class="city-card-body"><span class="city-card-name">${esc(city)}</span><span class="city-card-count">${label}</span>${small ? '<span class="city-card-tag">Just started</span>' : ''}</span>
+          <span class="city-card-body"><span class="city-card-name">${esc(city)}</span><span class="city-card-count">${label}</span>${(() => { const cs = Array.from(citiesOf[city] || []); return (cs.length && !(cs.length === 1 && cs[0] === city)) ? `<span class="city-card-cities">${esc(cs.slice(0, 3).join(' · '))}</span>` : ''; })()}${small ? '<span class="city-card-tag">Just started</span>' : ''}</span>
         </a>
       </div>`;
-    }).join('') : '<p style="color:var(--gray-mid);">Cities will appear here as places are added.</p>';
+    }).join('') : '<p style="color:var(--gray-mid);">States will appear here as places are added.</p>';
     // Footer city lists (every page) use the same data, so they never disagree with this section
-    if (cities.length) document.querySelectorAll('.sj-footer-city-links').forEach(el => {
-      el.innerHTML = cities.map(c => `<a href="/${sjSeoSlug(c)}/" onclick="showSection('explore');filterByCity('${esc(c)}');return false;">${esc(c)}</a>`).join('');
+    if (footerCities.length) document.querySelectorAll('.sj-footer-city-links').forEach(el => {
+      el.innerHTML = footerCities.map(c => `<a href="/${sjSeoSlug(c)}/" onclick="showSection('explore');filterByCity('${esc(c)}');return false;">${esc(c)}</a>`).join('');
     });
   }
   const catEl = document.getElementById('browse-categories-grid');
@@ -6724,9 +6734,23 @@ async function shareCopyLink() {
 // ══════════════════════════════════
 // FILTERS
 // ══════════════════════════════════
+// Cities → states, so a visitor can browse by state (Maharashtra, Goa, West Bengal...) while places keep their city.
+const SJ_STATE_OF = {
+  'pune':'Maharashtra','mumbai':'Maharashtra','navi mumbai':'Maharashtra','thane':'Maharashtra','nagpur':'Maharashtra','nashik':'Maharashtra','aurangabad':'Maharashtra','kolhapur':'Maharashtra','pimpri-chinchwad':'Maharashtra',
+  'kolkata':'West Bengal','howrah':'West Bengal','siliguri':'West Bengal','darjeeling':'West Bengal',
+  'goa':'Goa','panaji':'Goa','panjim':'Goa','margao':'Goa','vasco da gama':'Goa','mapusa':'Goa',
+  'dehradun':'Uttarakhand','mussoorie':'Uttarakhand','rishikesh':'Uttarakhand','haridwar':'Uttarakhand',
+  'kerala':'Kerala','kochi':'Kerala','thiruvananthapuram':'Kerala','trivandrum':'Kerala','kozhikode':'Kerala','calicut':'Kerala',
+  'delhi':'Delhi','new delhi':'Delhi','bengaluru':'Karnataka','bangalore':'Karnataka','chennai':'Tamil Nadu','hyderabad':'Telangana','jaipur':'Rajasthan','ahmedabad':'Gujarat'
+};
+function sjStateOf(city) { const c = String(city || '').trim(); return SJ_STATE_OF[c.toLowerCase()] || c; }
+function sjCityMatches(p, v) { const c = String(p.city || '').trim(); return c === v || sjStateOf(c) === v; }
 function filterByCity(city) {
   const el = document.getElementById('filter-city');
-  if (el) el.value = city;
+  if (el) {
+    if (city && !Array.from(el.options).some(o => o.value === city)) { const o = document.createElement('option'); o.value = city; o.textContent = city; el.appendChild(o); }
+    el.value = city;
+  }
   renderPlaces();
 }
 function filterByCat(cat) {
@@ -7499,7 +7523,7 @@ function getFilteredPlaces() {
   const toilet   = document.getElementById('filter-toilet-btn')?.getAttribute('aria-pressed') === 'true';
   return PLACES.filter(p => {
     if (p.active === false) return false;
-    if (city && p.city !== city) return false;
+    if (city && !sjCityMatches(p, city)) return false;
     if (cat && !(p.category||'').toLowerCase().includes(cat.toLowerCase())) return false;
     if (stepfree && !(p.stepFree && p.stepFree !== 'No')) return false;
     if (lift && !(p.lift && p.lift !== 'No')) return false;
