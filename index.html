@@ -3441,6 +3441,7 @@ body.gal-lb-open{ overflow:hidden; }
 .pw-eye svg{ width:22px; height:22px; }
 #admin-pw-box .pw-eye{ color:#fff; opacity:.8; }
 #admin-pw-box .pw-eye:hover{ background:rgba(255,255,255,.14); opacity:1; }
+.sj-marker-approx{ opacity:.6; } .sj-marker-approx svg{ stroke-dasharray:3 2; }
 </style>
 <!-- Leaflet (OpenStreetMap) — open-source map, no API key needed -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -4097,7 +4098,7 @@ body.gal-lb-open{ overflow:hidden; }
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 StairlessJourney · Founded by Pratik, Pune, India</span>
+        <span>StairlessJourney™ · Founded by Pratik, Pune, India</span>
         <span>
           <a onclick="openLegalPDF('terms')" style="cursor:pointer;color:inherit;text-decoration:underline;">Terms of Use (PDF)</a>
           &nbsp;·&nbsp;
@@ -4560,7 +4561,7 @@ body.gal-lb-open{ overflow:hidden; }
           <div class="nav-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-8h4v8h4V12h4V8L12 2 3 8v12z"/></svg></div>
           <span class="nav-logo-text" style="color:white">StairlessJourney</span>
         </div>
-        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">© 2026 StairlessJourney · Founded by Pratik, Pune, India</span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">StairlessJourney™ · Founded by Pratik, Pune, India</span>
       </div>
     </div>
   </footer>
@@ -4632,7 +4633,7 @@ body.gal-lb-open{ overflow:hidden; }
           <div class="nav-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-8h4v8h4V12h4V8L12 2 3 8v12z"/></svg></div>
           <span class="nav-logo-text" style="color:white">StairlessJourney</span>
         </div>
-        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">© 2026 StairlessJourney · Founded by Pratik, Pune, India</span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">StairlessJourney™ · Founded by Pratik, Pune, India</span>
       </div>
     </div>
   </footer>
@@ -4752,7 +4753,7 @@ body.gal-lb-open{ overflow:hidden; }
           <div class="nav-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-8h4v8h4V12h4V8L12 2 3 8v12z"/></svg></div>
           <span class="nav-logo-text" style="color:white">StairlessJourney</span>
         </div>
-        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">© 2026 StairlessJourney · Founded by Pratik, Pune, India</span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">StairlessJourney™ · Founded by Pratik, Pune, India</span>
       </div>
     </div>
   </footer>
@@ -4890,7 +4891,7 @@ body.gal-lb-open{ overflow:hidden; }
           <div class="nav-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-8h4v8h4V12h4V8L12 2 3 8v12z"/></svg></div>
           <span class="nav-logo-text" style="color:white">StairlessJourney</span>
         </div>
-        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">© 2026 StairlessJourney</span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">StairlessJourney™</span>
       </div>
       <button id="admin-hidden-trigger" onclick="openAdminLogin()" aria-label="Admin Access">Admin Access</button>
     </div>
@@ -5007,7 +5008,7 @@ body.gal-lb-open{ overflow:hidden; }
           <div class="nav-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-8h4v8h4V12h4V8L12 2 3 8v12z"/></svg></div>
           <span class="nav-logo-text" style="color:white">StairlessJourney</span>
         </div>
-        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">© 2026 StairlessJourney · Founded by Pratik, Pune, India</span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;">StairlessJourney™ · Founded by Pratik, Pune, India</span>
       </div>
     </div>
   </footer>
@@ -7469,19 +7470,53 @@ async function sjNominatim(q) {
   if (j && j[0]) { const lat = parseFloat(j[0].lat), lng = parseFloat(j[0].lon); if (isFinite(lat) && isFinite(lng) && sjInIndia(lat, lng)) return [lat, lng]; }
   return null;
 }
+const STATE_CENTRES = {
+  'Maharashtra': [19.7515, 75.7139], 'Goa': [15.2993, 74.1240], 'West Bengal': [22.9868, 87.8550], 'Uttarakhand': [30.0668, 79.0193],
+  'Kerala': [10.8505, 76.2711], 'Delhi': [28.6139, 77.2090], 'Karnataka': [15.3173, 75.7139], 'Tamil Nadu': [11.1271, 78.6569],
+  'Telangana': [18.1124, 79.0193], 'Rajasthan': [27.0238, 74.2179], 'Gujarat': [22.2587, 71.1924]
+};
+async function sjPhoton(q, centre) {   // second free lookup service: good at finding named places
+  const r = await fetch('https://photon.komoot.io/api/?limit=1&lang=en&q=' + encodeURIComponent(q) + (centre ? `&lat=${centre.lat}&lon=${centre.lng}` : ''));
+  if (!r.ok) throw new Error('geo ' + r.status);
+  const j = await r.json(), f = j && j.features && j.features[0];
+  if (f && f.geometry && f.geometry.coordinates) { const lng = parseFloat(f.geometry.coordinates[0]), lat = parseFloat(f.geometry.coordinates[1]); if (isFinite(lat) && isFinite(lng) && sjInIndia(lat, lng)) return [lat, lng]; }
+  return null;
+}
+function sjGeoQueries(p) {
+  const city = String(p.city || '').trim(), name = String(p.name || '').trim(), area = String(p.area || '').trim();
+  const addr = String(p.address || '').replace(/\s+/g, ' ').trim(), q = [];
+  const add = t => { t = t.replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, ''); if (t && !q.includes(t)) q.push(t); };
+  if (addr) add(/india/i.test(addr) ? addr : `${addr}, ${city}, India`);
+  if (name) add(`${name}, ${area ? area + ', ' : ''}${city}, India`);
+  if (name) add(`${name}, ${city}`);
+  const segs = addr.split(',').map(x => x.trim()).filter(Boolean);       // drop leading house / building parts one by one
+  for (let i = 1; i < Math.min(segs.length, 3); i++) add(`${segs.slice(i).join(', ')}, ${city}, India`);
+  const pin = addr.match(/\\b\\d{6}\\b/); if (pin) add(`${pin[0]}, India`);
+  if (area) add(`${area}, ${city}, India`);
+  return q;
+}
 async function sjGeocodePlace(p) {
   const city = String(p.city || '').trim(), centre = CITY_COORDS[city];
-  const tries = [];
-  if (p.address) tries.push(`${p.address}, ${city}, India`);
-  if (p.name && (p.area || p.address)) tries.push(`${p.name}, ${p.area || ''} ${city}, India`.replace(/\s+/g, ' '));
-  if (p.area) tries.push(`${p.area}, ${city}, India`);
-  for (let i = 0; i < tries.length; i++) {
-    const r = await sjNominatim(tries[i]);
-    if (r && (!centre || sjKm([centre.lat, centre.lng], r) <= centre.r)) return r;
-    if (i < tries.length - 1) await sjSleep(1200);
+  const ok = r => r && (!centre || sjKm([centre.lat, centre.lng], r) <= centre.r);
+  for (const q of sjGeoQueries(p)) {
+    let r = await sjNominatim(q);                       // a network failure here stops the search (caller handles it)
+    if (ok(r)) return r;
+    await sjSleep(1100);
+    try { r = await sjPhoton(q, centre); if (ok(r)) return r; } catch (e) { /* second service unavailable: carry on */ }
+    await sjSleep(400);
   }
   return null;
 }
+// Last resort so every place still appears: a lighter "approximate" pin near its city (never silently placed as if exact)
+function sjApproxCoords(p) {
+  const city = String(p.city || '').trim(), c = CITY_COORDS[city], st = STATE_CENTRES[sjStateOf(city)];
+  const base = c ? [c.lat, c.lng] : st; if (!base) return null;
+  let h = 0; String(p.id).split('').forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) >>> 0; });
+  const ang = (h % 360) * Math.PI / 180, rad = 0.012 + (h % 7) * 0.004;
+  return [base[0] + Math.sin(ang) * rad, base[1] + Math.cos(ang) * rad];
+}
+function sjGeoFailGet(id) { try { const t = parseInt(localStorage.getItem('sj_geofail_' + id) || '0', 10); return t && (Date.now() - t) < 7 * 864e5; } catch (e) { return false; } }
+function sjGeoFailSet(id) { try { localStorage.setItem('sj_geofail_' + id, String(Date.now())); } catch (e) {} }
 function placeCoords(p) {
   if (sjIsNum(p.lat) && sjIsNum(p.lng)) { const lat = parseFloat(p.lat), lng = parseFloat(p.lng); if (sjInIndia(lat, lng)) return [lat, lng]; }
   const u = sjCoordsFromMapsUrl(p.mapsUrl); if (u) return u;
@@ -7495,7 +7530,8 @@ async function sjGeoFillMissing(list) {
   for (const p of list) {
     if (n++ >= 60) break;
     const cached = sjGeoCacheGet(p.id); if (cached) { p._geo = cached; continue; }
-    try { const c = await sjGeocodePlace(p); if (c) { p._geo = c; sjGeoCacheSet(p.id, c); } else _geoFailed.add(p.id); }
+    if (sjGeoFailGet(p.id)) { _geoFailed.add(p.id); continue; }
+    try { const c = await sjGeocodePlace(p); if (c) { p._geo = c; sjGeoCacheSet(p.id, c); } else { _geoFailed.add(p.id); sjGeoFailSet(p.id); } }
     catch (e) { list.forEach(x => { if (!x._geo) _geoFailed.add(x.id); }); break; }
     if (_exploreView === 'map') refreshExploreMap(true);
     await sjSleep(1200);
@@ -7595,14 +7631,16 @@ function refreshExploreMap(keepView) {
   const geoNote = document.getElementById('map-geo-note');
   if (!filtered.length) { if (geoNote) geoNote.textContent = ''; return; }
 
-  const bounds = [], missing = [];
+  const bounds = [], missing = [], approxList = [];
   filtered.forEach(p => {
-    const pc = placeCoords(p);
+    let pc = placeCoords(p), approx = false;
+    if (!pc && _geoFailed.has(p.id)) { pc = sjApproxCoords(p); approx = !!pc; }
     if (!pc) { missing.push(p); return; }
+    if (approx) approxList.push(p);
     const [lat, lng] = pc;
     bounds.push([lat, lng]);
     const icon = L.divIcon({
-      className: 'sj-marker',
+      className: approx ? 'sj-marker sj-marker-approx' : 'sj-marker',
       html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
       iconSize: [32, 32],
       iconAnchor: [16, 32],
@@ -7612,6 +7650,7 @@ function refreshExploreMap(keepView) {
       <div>
         <div class="map-popup-name">${(p.name||'').replace(/</g,'&lt;')}</div>
         <div class="map-popup-meta">${(p.category||'').replace(/</g,'&lt;')} · ${(p.city||'').replace(/</g,'&lt;')}</div>
+        ${approx ? '<div class="map-popup-meta" style="margin-top:4px;"><em>Approximate location. Open the listing for the exact address.</em></div>' : ''}
         <a class="map-popup-btn" href="#" onclick="openPlace(${p.id});return false;">View details</a>
       </div>`;
     const m = L.marker([lat, lng], { icon, title: p.name }).addTo(_exploreMap).bindPopup(popupHTML);
@@ -7620,7 +7659,16 @@ function refreshExploreMap(keepView) {
 
   const startable = missing.filter(p => !_geoFailed.has(p.id));
   if (startable.length && !_geoRunning) { _geoRunning = true; sjGeoFillMissing(startable).finally(() => { _geoRunning = false; refreshExploreMap(true); }); }
-  if (geoNote) geoNote.textContent = missing.length ? (_geoRunning ? `Placing ${missing.length} more place${missing.length === 1 ? '' : 's'} on the map…` : `${missing.length} place${missing.length === 1 ? ' is' : 's are'} not pinned on the map yet. Open ${missing.length === 1 ? 'it' : 'them'} from the list to see the exact location.`) : '';
+  const adminOn = (typeof adminActive !== 'undefined' && adminActive);
+  let noteTxt = '';
+  if (_geoRunning && missing.length) noteTxt = `Placing ${missing.length} more place${missing.length === 1 ? '' : 's'} on the map…`;
+  else if (approxList.length || missing.length) {
+    const total = approxList.length + missing.length;
+    const parts = []; if (approxList.length) parts.push(`${approxList.length} shown with a lighter, approximate pin`); if (missing.length) parts.push(`${missing.length} only in the list`);
+    noteTxt = `${parts.join(' and ')} until the exact spot${total === 1 ? ' is' : 's are'} added.`;
+    if (adminOn) noteTxt += ` To pin ${total === 1 ? 'it' : 'them'} exactly, edit ${approxList.concat(missing).map(p => p.name).join(', ')} and paste "latitude, longitude" from Google Maps into "Exact map pin".`;
+  }
+  if (geoNote) geoNote.textContent = noteTxt;
   if (!keepView) {
     if (bounds.length === 1) _exploreMap.setView(bounds[0], 13);
     else if (bounds.length > 1) _exploreMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
@@ -8554,7 +8602,7 @@ ${o.body}
 <footer class="foot"><div class="wrap">
 <p><strong>StairlessJourney</strong>: Move Freely, Know Before You Go.</p>
 <p>${o.footerLinks}</p>
-<p>&copy; ${new Date().getFullYear()} StairlessJourney. Founded by Pratik, Pune, India.</p>
+<p>StairlessJourney&trade;. Founded by Pratik, Pune, India.</p>
 </div></footer>
 </body>
 </html>
@@ -12050,6 +12098,7 @@ async function aeSavePlace() {
     let c = typed || fromLink || kept;
     if (!c) { try { c = await sjGeocodePlace(p); } catch (e) { c = null; } }
     if (c) { p.lat = c[0]; p.lng = c[1]; p.geoSource = typed ? 'typed' : fromLink ? 'maps-link' : kept ? 'kept' : 'address'; }
+    else { window._pinWarn = p.name; setTimeout(() => { if (window._pinWarn) { alert(`We could not find the exact spot for "${window._pinWarn}" from its address, so it will show roughly on the map (lighter pin). To pin it exactly, open the place and paste "latitude, longitude" from Google Maps into "Exact map pin".`); window._pinWarn = null; } }, 700); }
   }
 
   if (chainId) {
