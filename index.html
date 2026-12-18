@@ -3432,6 +3432,15 @@ body.gal-lb-open{ overflow:hidden; }
 .place-page-header .back-btn,.place-page-meta{ color:#fff !important; }
 
 .city-card-cities{ font-size:.82rem; color:#fff; opacity:.92; margin-top:1px; }
+
+.map-geo-note{ margin:10px 2px 0; font-size:.9rem; color:var(--gray-dark); min-height:1.2em; }
+.pw-eye-wrap{ position:relative; display:block; width:100%; }
+.pw-eye{ position:absolute; right:6px; top:50%; transform:translateY(-50%); width:38px; height:38px; border:0; background:transparent; color:#6B6560; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:8px; padding:0; }
+.pw-eye:hover{ color:var(--near-black); background:rgba(0,0,0,.06); }
+.pw-eye:focus-visible{ outline:3px solid var(--red-strong); outline-offset:1px; }
+.pw-eye svg{ width:22px; height:22px; }
+#admin-pw-box .pw-eye{ color:#fff; opacity:.8; }
+#admin-pw-box .pw-eye:hover{ background:rgba(255,255,255,.14); opacity:1; }
 </style>
 <!-- Leaflet (OpenStreetMap) — open-source map, no API key needed -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -3903,9 +3912,9 @@ body.gal-lb-open{ overflow:hidden; }
   </section>
 
   <!-- PHOTO GALLERY -->
-  <div class="gallery-section" id="gallery-section" aria-label="Community photo gallery">
-    <div class="gallery-head"><h2>Our community</h2><p>Moments from our events, audits and volunteers.</p></div>
-    <span class="gallery-section-label"><span class="ico ico-sm" aria-hidden="true" style="vertical-align:middle;margin-right:6px;"><svg width="100%" height="100%"><use href="#i-camera"/></svg></span> Our Community</span>
+  <div class="gallery-section" id="gallery-section" aria-label="Photos along the journey">
+    <div class="gallery-head"><h2>Along the Journey</h2><p>Seminars, features and moments from the road so far.</p></div>
+    <span class="gallery-section-label"><span class="ico ico-sm" aria-hidden="true" style="vertical-align:middle;margin-right:6px;"><svg width="100%" height="100%"><use href="#i-camera"/></svg></span> Along the Journey</span>
     <div class="gallery-slides" id="gallery-slides">
       <div class="gallery-slide" style="background:linear-gradient(135deg,#1a1a2e,#2d1b69);">
         <div class="gallery-slide-placeholder" aria-hidden="true"><svg style="width:80px;height:80px;color:rgba(255,255,255,0.4);"><use href="#i-wheelchair"/></svg></div>
@@ -4079,11 +4088,11 @@ body.gal-lb-open{ overflow:hidden; }
           <a onclick="showSection('contact')">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Cities</h4>
+          <h4>States</h4>
           <div class="sj-footer-city-links">
-          <a href="/pune/" onclick="showSection('explore');filterByCity('Pune');return false;">Pune</a>
-          <a href="/kolkata/" onclick="showSection('explore');filterByCity('Kolkata');return false;">Kolkata</a>
-          <a href="/goa/" onclick="showSection('explore');filterByCity('Goa');return false;">Goa</a>
+          <a href="#explore" onclick="showSection('explore');filterByCity('Maharashtra');return false;">Maharashtra</a>
+          <a href="#explore" onclick="showSection('explore');filterByCity('Goa');return false;">Goa</a>
+          <a href="#explore" onclick="showSection('explore');filterByCity('West Bengal');return false;">West Bengal</a>
           </div>
         </div>
       </div>
@@ -4177,6 +4186,8 @@ body.gal-lb-open{ overflow:hidden; }
     <!-- Map view -->
     <div id="explore-map-container" role="region" aria-label="Map of accessible places">
       <div id="explore-map"></div>
+      <p id="map-geo-note" class="map-geo-note" role="status" aria-live="polite"></p>
+      <p id="map-tile-note" class="map-geo-note" role="status" aria-live="polite"></p>
     </div>
 
     <!-- List view -->
@@ -4959,7 +4970,8 @@ body.gal-lb-open{ overflow:hidden; }
           </div>
           <div>
             <p style="font-weight:600;margin-bottom:2px;">Based in</p>
-            <p>Pune, Maharashtra, India</p>
+            <p>Pune, Maharashtra</p>
+            <p style="font-size:0.9rem;color:var(--gray-dark);">Working across Maharashtra, Goa and West Bengal.</p>
           </div>
         </div>
         <div class="contact-info-item">
@@ -6109,6 +6121,7 @@ function showSection(name) {
   if (name === 'events') { renderEventsPage(); setTimeout(testimonialInit, 100); }
   if (name === 'explore') { renderPlaces(); }
   if (name === 'volunteer') { setTimeout(reelInit, 100); }
+  else if (typeof reelStopAll === 'function') reelStopAll();
   if (typeof sjPlanBarSync === 'function') sjPlanBarSync(name);
   if (name === 'coffee' && typeof sjCoffeeInit === 'function') sjCoffeeInit();
 }
@@ -6461,8 +6474,8 @@ function sjRenderBrowseGrids() {
       </div>`;
     }).join('') : '<p style="color:var(--gray-mid);">States will appear here as places are added.</p>';
     // Footer city lists (every page) use the same data, so they never disagree with this section
-    if (footerCities.length) document.querySelectorAll('.sj-footer-city-links').forEach(el => {
-      el.innerHTML = footerCities.map(c => `<a href="/${sjSeoSlug(c)}/" onclick="showSection('explore');filterByCity('${esc(c)}');return false;">${esc(c)}</a>`).join('');
+    if (cities.length) document.querySelectorAll('.sj-footer-city-links').forEach(el => {
+      el.innerHTML = cities.map(c => `<a href="#explore" onclick="showSection('explore');filterByCity('${esc(c)}');return false;">${esc(c)}</a>`).join('');
     });
   }
   const catEl = document.getElementById('browse-categories-grid');
@@ -7414,20 +7427,105 @@ let _exploreMap = null;
 let _exploreMarkers = [];
 let _exploreView = 'list';
 
-// Approximate city centers + jittered coordinates for places without explicit lat/lng
-const CITY_COORDS = {
-  'Pune':    { lat: 18.5204, lng: 73.8567 },
-  'Kolkata': { lat: 22.5726, lng: 88.3639 },
-  'Goa':     { lat: 15.2993, lng: 74.1240 }
+// ── Exact map pins ──
+// A place is pinned from (1) its saved latitude/longitude, (2) coordinates inside its Google Maps link,
+// (3) a looked-up position from its address (OpenStreetMap, cached in the browser). If none of those
+// exist, the place is left off the map instead of being dropped near the wrong spot.
+const CITY_COORDS = {   // used only to sanity-check a looked-up position: far from its city = rejected
+  'Pune': { lat: 18.5204, lng: 73.8567, r: 60 }, 'Mumbai': { lat: 19.0760, lng: 72.8777, r: 60 },
+  'Kolkata': { lat: 22.5726, lng: 88.3639, r: 60 }, 'Goa': { lat: 15.2993, lng: 74.1240, r: 110 },
+  'Dehradun': { lat: 30.3165, lng: 78.0322, r: 60 }, 'Kerala': { lat: 10.8505, lng: 76.2711, r: 380 },
+  'Delhi': { lat: 28.6139, lng: 77.2090, r: 70 }
 };
+const sjSleep = ms => new Promise(r => setTimeout(r, ms));
+function sjIsNum(v) { return v !== null && v !== undefined && v !== '' && isFinite(parseFloat(v)); }
+function sjInIndia(lat, lng) { return lat >= 6 && lat <= 37.5 && lng >= 68 && lng <= 98; }
+function sjKm(a, b) {
+  const R = 6371, rad = x => x * Math.PI / 180, dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function sjCoordsFromText(t) {               // "15.4909, 73.8278"
+  const m = String(t || '').match(/(-?\d{1,3}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
+  if (!m) return null;
+  const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+  return sjInIndia(lat, lng) ? [lat, lng] : null;
+}
+function sjCoordsFromMapsUrl(u) {            // full Google Maps links that contain the pin
+  u = String(u || ''); let m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if (!m) m = u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (!m) m = u.match(/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i);
+  if (!m) return null;
+  const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+  return sjInIndia(lat, lng) ? [lat, lng] : null;
+}
+const SJ_GEO_KEY = 'sj_geo_v1';
+function sjGeoCacheGet(id) { try { const o = JSON.parse(localStorage.getItem(SJ_GEO_KEY) || '{}'); return o[id] || null; } catch (e) { return null; } }
+function sjGeoCacheSet(id, v) { try { const o = JSON.parse(localStorage.getItem(SJ_GEO_KEY) || '{}'); o[id] = v; localStorage.setItem(SJ_GEO_KEY, JSON.stringify(o)); } catch (e) {} }
+async function sjNominatim(q) {
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=in&accept-language=en&q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } });
+  if (!r.ok) throw new Error('geo ' + r.status);
+  const j = await r.json();
+  if (j && j[0]) { const lat = parseFloat(j[0].lat), lng = parseFloat(j[0].lon); if (isFinite(lat) && isFinite(lng) && sjInIndia(lat, lng)) return [lat, lng]; }
+  return null;
+}
+async function sjGeocodePlace(p) {
+  const city = String(p.city || '').trim(), centre = CITY_COORDS[city];
+  const tries = [];
+  if (p.address) tries.push(`${p.address}, ${city}, India`);
+  if (p.name && (p.area || p.address)) tries.push(`${p.name}, ${p.area || ''} ${city}, India`.replace(/\s+/g, ' '));
+  if (p.area) tries.push(`${p.area}, ${city}, India`);
+  for (let i = 0; i < tries.length; i++) {
+    const r = await sjNominatim(tries[i]);
+    if (r && (!centre || sjKm([centre.lat, centre.lng], r) <= centre.r)) return r;
+    if (i < tries.length - 1) await sjSleep(1200);
+  }
+  return null;
+}
 function placeCoords(p) {
-  if (typeof p.lat === 'number' && typeof p.lng === 'number') return [p.lat, p.lng];
-  const c = CITY_COORDS[p.city] || CITY_COORDS['Pune'];
-  // Deterministic jitter so the same place lands in the same spot each render
-  const seed = (p.id || 0) * 9973 + (p.name || '').length * 131;
-  const jx = ((seed * 13) % 1000) / 1000 - 0.5; // -0.5..0.5
-  const jy = ((seed * 29) % 1000) / 1000 - 0.5;
-  return [c.lat + jx * 0.08, c.lng + jy * 0.08];
+  if (sjIsNum(p.lat) && sjIsNum(p.lng)) { const lat = parseFloat(p.lat), lng = parseFloat(p.lng); if (sjInIndia(lat, lng)) return [lat, lng]; }
+  const u = sjCoordsFromMapsUrl(p.mapsUrl); if (u) return u;
+  if (p._geo) return p._geo;
+  const c = sjGeoCacheGet(p.id); if (c) { p._geo = c; return c; }
+  return null;
+}
+let _geoRunning = false; const _geoFailed = new Set();
+async function sjGeoFillMissing(list) {
+  let n = 0;
+  for (const p of list) {
+    if (n++ >= 60) break;
+    const cached = sjGeoCacheGet(p.id); if (cached) { p._geo = cached; continue; }
+    try { const c = await sjGeocodePlace(p); if (c) { p._geo = c; sjGeoCacheSet(p.id, c); } else _geoFailed.add(p.id); }
+    catch (e) { list.forEach(x => { if (!x._geo) _geoFailed.add(x.id); }); break; }
+    if (_exploreView === 'map') refreshExploreMap(true);
+    await sjSleep(1200);
+  }
+}
+// Admin button: find and SAVE exact pins for every place that has none, so visitors never need the lookup.
+async function aeFixMapPins(btn) {
+  if (!db) { alert('Not connected to the database.'); return; }
+  const todo = PLACES.filter(p => p.active !== false && !(sjIsNum(p.lat) && sjIsNum(p.lng)));
+  if (!todo.length) { alert('Every place already has an exact map pin.'); return; }
+  if (!confirm(`Find exact map pins for ${todo.length} place${todo.length === 1 ? '' : 's'}?\n\nThis takes about ${Math.ceil(todo.length * 1.5)} seconds. Keep this page open until it finishes.`)) return;
+  const label = btn ? btn.textContent : ''; let ok = 0; const failed = [];
+  for (let i = 0; i < todo.length; i++) {
+    const p = todo[i];
+    if (btn) { btn.disabled = true; btn.textContent = `Finding pins… ${i + 1}/${todo.length}`; }
+    let c = sjCoordsFromMapsUrl(p.mapsUrl), src = 'maps-link';
+    if (!c) {
+      src = 'address';
+      try { c = await sjGeocodePlace(p); }
+      catch (e) { failed.push(p.name + ' (could not reach the map service)'); break; }
+      await sjSleep(1200);
+    }
+    if (c) {
+      try { await FS_PLACES().doc(String(p.id)).set({ lat: c[0], lng: c[1], geoSource: src }, { merge: true }); p.lat = c[0]; p.lng = c[1]; ok++; }
+      catch (e) { failed.push(p.name + ' (could not save)'); }
+    } else failed.push(p.name + ' (not found: add a pin by hand)');
+  }
+  if (btn) { btn.disabled = false; btn.textContent = label; }
+  alert(`Done. ${ok} pin${ok === 1 ? '' : 's'} saved.` + (failed.length ? `\n\nStill needing a pin made by hand (open the place and paste "latitude, longitude" from Google Maps into "Exact map pin"):\n- ` + failed.join('\n- ') : ''));
+  if (typeof refreshExploreMap === 'function') refreshExploreMap();
 }
 
 function setExploreView(mode) {
@@ -7450,7 +7548,7 @@ function setExploreView(mode) {
   }
 }
 
-function refreshExploreMap() {
+function refreshExploreMap(keepView) {
   if (typeof L === 'undefined') {
     // Leaflet hasn't loaded yet — try again shortly
     setTimeout(refreshExploreMap, 200);
@@ -7465,10 +7563,22 @@ function refreshExploreMap() {
       zoom: 5,
       scrollWheelZoom: false // prevents accidental scroll-zoom; user can click to enable
     });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // OpenStreetMap's tile rules require the browser to send the site's address (Referer). Set it explicitly so
+    // nothing else on the page can switch it off.
+    const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      referrerPolicy: 'strict-origin-when-cross-origin',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(_exploreMap);
+    });
+    tiles.addTo(_exploreMap);
+    const tileNote = document.getElementById('map-tile-note');
+    if (tileNote && location.protocol === 'file:') {
+      tileNote.textContent = 'Heads up: this page was opened as a file from your computer, so OpenStreetMap blocks the map pictures. They load normally on the live website.';
+    } else if (tiles.on) {
+      let errs = 0;
+      tiles.on('tileload', () => { errs = 0; if (tileNote) tileNote.textContent = ''; });
+      tiles.on('tileerror', () => { errs++; if (errs >= 4 && tileNote) tileNote.textContent = "The map pictures couldn't load right now. The list view still shows every place."; });
+    }
     _exploreMap.on('click', () => _exploreMap.scrollWheelZoom.enable());
   }
 
@@ -7482,11 +7592,14 @@ function refreshExploreMap() {
   _exploreMarkers.forEach(m => _exploreMap.removeLayer(m));
   _exploreMarkers = [];
 
-  if (!filtered.length) return;
+  const geoNote = document.getElementById('map-geo-note');
+  if (!filtered.length) { if (geoNote) geoNote.textContent = ''; return; }
 
-  const bounds = [];
+  const bounds = [], missing = [];
   filtered.forEach(p => {
-    const [lat, lng] = placeCoords(p);
+    const pc = placeCoords(p);
+    if (!pc) { missing.push(p); return; }
+    const [lat, lng] = pc;
     bounds.push([lat, lng]);
     const icon = L.divIcon({
       className: 'sj-marker',
@@ -7505,10 +7618,12 @@ function refreshExploreMap() {
     _exploreMarkers.push(m);
   });
 
-  if (bounds.length === 1) {
-    _exploreMap.setView(bounds[0], 13);
-  } else {
-    _exploreMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+  const startable = missing.filter(p => !_geoFailed.has(p.id));
+  if (startable.length && !_geoRunning) { _geoRunning = true; sjGeoFillMissing(startable).finally(() => { _geoRunning = false; refreshExploreMap(true); }); }
+  if (geoNote) geoNote.textContent = missing.length ? (_geoRunning ? `Placing ${missing.length} more place${missing.length === 1 ? '' : 's'} on the map…` : `${missing.length} place${missing.length === 1 ? ' is' : 's are'} not pinned on the map yet. Open ${missing.length === 1 ? 'it' : 'them'} from the list to see the exact location.`) : '';
+  if (!keepView) {
+    if (bounds.length === 1) _exploreMap.setView(bounds[0], 13);
+    else if (bounds.length > 1) _exploreMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
   }
 }
 
@@ -7776,7 +7891,7 @@ function sjApplyGallery(gallery) {
     // A Google Drive link can't be used as an <img> src directly — convert it
     // to Drive's own thumbnail-image endpoint first, same as place photos.
     imgEl.src = sjGDriveThumbnailUrl(item.img) || item.img;
-    imgEl.alt = [titleEl && titleEl.textContent, subEl && subEl.textContent].filter(Boolean).join('. ') || 'Community photo';
+    imgEl.alt = [titleEl && titleEl.textContent, subEl && subEl.textContent].filter(Boolean).join('. ') || 'Photo from the journey';
     imgEl.loading = 'lazy'; imgEl.decoding = 'async';
   });
   if (adminActive && document.getElementById('ap-gallery')?.classList.contains('active')) renderGalleryAdmin();
@@ -8878,6 +8993,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div style="display:flex;gap:8px;">
           <button class="ap-btn ap-btn-ghost" id="places-migrate-btn" onclick="aeMigratePlacesToCollection()" style="display:none;">🔧 Move Places to Individual Storage</button>
           <button class="ap-btn ap-btn-ghost" onclick="aeDownloadSeoPages()" title="Download ready-made pages for Google: one real address for every place, city and type of place, plus sitemap.xml and robots.txt. Re-download after adding or changing places, then add the files to the website's GitHub repo.">Google pages (ZIP)</button>
+          <button class="ap-btn ap-btn-ghost" onclick="aeFixMapPins(this)" title="Finds the exact spot on the map for every place that has none, and saves it. Run once after adding places.">📍 Fix map pins</button>
           <button class="ap-btn ap-btn-ghost" onclick="aeDownloadSitemap()" title="Download an up-to-date sitemap.xml listing every active place's real URL — upload it to replace the one at stairlessjourney.com/sitemap.xml whenever you've added or removed places">🗺️ Download Sitemap</button>
           <button class="ap-btn ap-btn-ghost" onclick="aeOpenChainForm(null)">+ Add Chain</button>
           <button class="ap-btn ap-btn-primary" onclick="aeOpenPlaceForm(null)">+ Add Place</button>
@@ -8918,6 +9034,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="ap-form-group"><label class="ap-label" for="pf-found-by">Found By <span style="font-weight:400;color:var(--gray-mid);">(someone who told you about this place in person, not through the website — counts toward their contributor total)</span></label><input type="text" class="ap-input" id="pf-found-by" placeholder="e.g. Priya Sharma"></div>
         </div>
         <div class="ap-form-group"><label class="ap-label" for="pf-maps">Google Maps URL</label><input type="url" class="ap-input" id="pf-maps" placeholder="https://maps.google.com/..."></div>
+        <div class="ap-form-group"><label class="ap-label" for="pf-coords">Exact map pin <span style="font-weight:400;color:var(--gray-mid);">(optional, used on the Explore map)</span></label><input type="text" class="ap-input" id="pf-coords" placeholder="e.g. 15.4909, 73.8278" inputmode="decimal"><div style="font-size:0.78rem;color:var(--gray-mid);margin-top:4px;">In Google Maps, right-click the exact spot and click the two numbers at the top of the menu to copy them, then paste here. If you leave this empty, we find the spot from the address.</div></div>
         <div class="ap-form-group"><label class="ap-label" for="pf-website">Business Website <span style="font-weight:400;color:var(--gray-mid);">(optional — shows as a "Visit Website" link on the place page)</span></label><input type="url" class="ap-input" id="pf-website" placeholder="https://theirsite.com"></div>
         <div class="ap-row">
           <div class="ap-form-group"><label class="ap-label" for="pf-partner-name">Partner Name <span style="font-weight:400;color:var(--gray-mid);">(e.g. "HomelyHuts")</span></label><input type="text" class="ap-input" id="pf-partner-name" placeholder="e.g. HomelyHuts"></div>
@@ -10076,7 +10193,7 @@ function reelBuildSlides() {
   } else {
     track.innerHTML = urls.map((url, i) => `
       <div class="reel-slide">
-        <iframe src="${reelUrlToEmbed(url)}"
+        <iframe data-src="${reelUrlToEmbed(url)}"
           allowtransparency="true" allowfullscreen="true"
           frameborder="0" scrolling="no"
           title="Instagram Reel ${i + 1}">
@@ -10111,8 +10228,15 @@ function reelGo(idx) {
   reelIdx = ((idx % slides.length) + slides.length) % slides.length;
   const track = document.getElementById('reel-track');
   if (track) track.style.transform = `translateY(-${reelIdx * 100}%)`;
+  // Only the reel on screen is loaded. Moving on unloads the others, so a reel never keeps playing in the background.
+  slides.forEach((sl, i) => {
+    const f = sl.querySelector('iframe'); if (!f) return;
+    if (i === reelIdx) { if (f.dataset.on !== '1') { f.src = f.dataset.src || 'about:blank'; f.dataset.on = '1'; } }
+    else if (f.dataset.on === '1') { f.src = 'about:blank'; f.dataset.on = '0'; }
+  });
   document.querySelectorAll('.reel-dot').forEach((d, i) => d.classList.toggle('active', i === reelIdx));
 }
+function reelStopAll() { document.querySelectorAll('#reel-track iframe').forEach(f => { if (f.dataset.on === '1') { f.src = 'about:blank'; f.dataset.on = '0'; } }); }
 
 function reelMove(dir) { reelGo(reelIdx + dir); }
 function reelStartAuto() { /* auto-advance disabled: it cut reels off mid-play */ }
@@ -11708,7 +11832,7 @@ function aeOpenPlaceForm(id) {
   if (id === null) {
     document.getElementById('place-form-title').textContent = 'New Place';
     document.getElementById('pf-id').value = '';
-    ['pf-name','pf-emoji','pf-cat','pf-city','pf-area','pf-address','pf-phone','pf-hours','pf-maps','pf-website','pf-partner-name','pf-partner-link','pf-suited','pf-notsuited','pf-vol-note','pf-vol-name','pf-foundby'].forEach(fid => { const el=document.getElementById(fid); if(el) el.value=''; });
+    ['pf-name','pf-emoji','pf-cat','pf-city','pf-area','pf-address','pf-phone','pf-hours','pf-maps','pf-coords','pf-website','pf-partner-name','pf-partner-link','pf-suited','pf-notsuited','pf-vol-note','pf-vol-name','pf-foundby'].forEach(fid => { const el=document.getElementById(fid); if(el) el.value=''; });
     document.getElementById('pf-rating').value = '';
     document.getElementById('pf-verified').value = '';
     document.getElementById('pf-joined-date').value = '';
@@ -11751,6 +11875,7 @@ function aeOpenPlaceForm(id) {
     document.getElementById('pf-joined-date').value = p.joinedDate || '';
     document.getElementById('pf-found-by').value = p.foundBy || '';
     document.getElementById('pf-maps').value = p.mapsUrl;
+    { const pcx = document.getElementById('pf-coords'); if (pcx) pcx.value = (sjIsNum(p.lat) && sjIsNum(p.lng)) ? `${p.lat}, ${p.lng}` : ''; }
     document.getElementById('pf-website').value = p.website || '';
     document.getElementById('pf-partner-name').value = p.partnerName || '';
     document.getElementById('pf-partner-link').value = p.partnerLink || '';
@@ -11916,6 +12041,16 @@ async function aeSavePlace() {
     audit: { "Getting There":"See volunteer notes.", "Entrance": pfYN.stepfree==='Yes'?'Step-free.':'Check before visiting.', "Toilets": pfYN.toilet==='Yes'?'Accessible toilet available.':'No accessible toilet.', "Staff Awareness": pfYN.staff==='Yes'?'Staff helpful.':'Limited support.' },
     disability: ['wheelchair']
   };
+
+  // Exact map pin: typed by hand, or from the Google Maps link, or kept from before; otherwise looked up from the address
+  {
+    const typed = sjCoordsFromText(document.getElementById('pf-coords')?.value);
+    const fromLink = sjCoordsFromMapsUrl(p.mapsUrl);
+    const kept = (existingPlace && sjIsNum(existingPlace.lat) && sjIsNum(existingPlace.lng) && existingPlace.address === p.address) ? [parseFloat(existingPlace.lat), parseFloat(existingPlace.lng)] : null;
+    let c = typed || fromLink || kept;
+    if (!c) { try { c = await sjGeocodePlace(p); } catch (e) { c = null; } }
+    if (c) { p.lat = c[0]; p.lng = c[1]; p.geoSource = typed ? 'typed' : fromLink ? 'maps-link' : kept ? 'kept' : 'address'; }
+  }
 
   if (chainId) {
     p.chainId = chainId;
@@ -14472,7 +14607,7 @@ function aeCoffeeCsv() {
 }
 </script>
 
-<div id="gal-lb" class="gal-lb" role="dialog" aria-modal="true" aria-label="Community photo viewer" hidden>
+<div id="gal-lb" class="gal-lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <button type="button" class="gal-lb-close" aria-label="Close photo viewer" onclick="galLbClose()">&times;</button>
   <button type="button" class="gal-lb-nav gal-lb-prev" aria-label="Previous photo" onclick="galLbStep(-1)">&#8249;</button>
   <figure class="gal-lb-fig"><div class="gal-lb-media" id="gal-lb-media"></div><figcaption id="gal-lb-cap"></figcaption></figure>
@@ -14620,5 +14755,32 @@ function sjUxPassInit() { sjUnifyFooters(); sjApplyWhatsApp(); galSyncA11y(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sjUxPassInit); else sjUxPassInit();
 </script>
 
+<script>
+/* Show / hide password (eye button) on every password box */
+(function () {
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  function attach(input) {
+    if (input.dataset.eye) return; input.dataset.eye = '1';
+    var wrap = document.createElement('span'); wrap.className = 'pw-eye-wrap';
+    if (input.style.flex) { wrap.style.flex = input.style.flex; wrap.style.minWidth = input.style.minWidth; input.style.flex = ''; input.style.minWidth = ''; }
+    if (input.style.marginBottom) { wrap.style.marginBottom = input.style.marginBottom; input.style.marginBottom = '0'; }
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+    input.style.paddingRight = '46px';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pw-eye';
+    b.setAttribute('aria-label', 'Show password'); b.setAttribute('aria-pressed', 'false'); b.innerHTML = EYE;
+    b.addEventListener('click', function () {
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      b.innerHTML = show ? EYE_OFF : EYE;
+    });
+    wrap.appendChild(b);
+  }
+  function run() { document.querySelectorAll('input[type="password"]').forEach(attach); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
 </body>
 </html>
